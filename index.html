@@ -24,7 +24,10 @@
       --accent-soft: rgba(37, 99, 235, 0.12);
       --border: #e2e8f0;
       --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
       --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.15);
+      --warn: #f59e0b;
       --radius: 16px;
     }
     [data-theme="dark"] {
@@ -36,47 +39,355 @@
       --accent: #3b82f6;
       --accent-soft: rgba(59, 130, 246, 0.16);
       --border: #1e293b;
+      --danger-soft: rgba(239, 68, 68, 0.16);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; transition: background 0.2s, color 0.2s; }
+    body.ai-open { overflow: hidden; }
+
     .layout { display: flex; flex: 1; min-height: 100vh; min-height: 100dvh; }
-    nav.sidebar { display: none; width: 240px; background: var(--surface); border-right: 1px solid var(--border); padding: 24px 16px; flex-direction: column; gap: 8px; }
+    nav.sidebar {
+      display: none; width: 240px; background: var(--surface); border-right: 1px solid var(--border);
+      padding: 24px 16px; flex-direction: column; gap: 8px;
+    }
     nav.sidebar .brand { font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; padding: 0 12px; display: flex; align-items: center; gap: 10px; }
     .brand-icon { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; display: block; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
-    .nav-btn { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; border: none; background: transparent; color: var(--muted); font-size: 0.95rem; font-weight: 500; cursor: pointer; text-align: left; }
+    .nav-btn {
+      display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; border: none;
+      background: transparent; color: var(--muted); font-size: 0.95rem; font-weight: 500; cursor: pointer; text-align: left;
+    }
     .nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    main { flex: 1; padding: 20px 16px 96px; max-width: 900px; width: 100%; margin: 0 auto; }
+
+    main { flex: 1; padding: 20px 16px 148px; max-width: 900px; width: 100%; margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-top: env(safe-area-inset-top); }
     header h1 { font-size: 1.5rem; }
     .header-actions { display: flex; gap: 8px; }
-    .icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 12px; cursor: pointer; font-size: 0.9rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+    .icon-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 12px; cursor: pointer; font-size: 0.9rem;
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 14px;
+    }
     .card h2 { font-size: 1.1rem; margin-bottom: 10px; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+
     .weather-temp { font-size: 3rem; font-weight: 700; line-height: 1.1; }
     .weather-meta { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
-    .forecast-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .forecast-row {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
     .forecast-row:last-child { border-bottom: none; padding-bottom: 0; }
+
     .news-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
     .news-item:last-child { border-bottom: none; padding-bottom: 0; }
     .news-item a { color: var(--text); text-decoration: none; font-weight: 600; line-height: 1.4; display: block; }
     .news-item a:hover { color: var(--accent); }
     .news-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-    input[type="text"], input[type="url"] { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.95rem; margin-bottom: 10px; }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 11px 16px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.95rem; }
+
+    label.field-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input[type="text"], input[type="url"], input[type="password"] {
+      width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 1rem; margin-bottom: 10px;
+      outline: none; transition: border-color 0.15s;
+    }
+    input[type="text"]:focus, input[type="url"]:focus, input[type="password"]:focus {
+      border-color: var(--accent);
+    }
+    .input-with-btn { display: flex; gap: 8px; align-items: stretch; margin-bottom: 10px; }
+    .input-with-btn input { margin-bottom: 0; flex: 1; min-width: 0; }
+
+    .btn {
+      background: var(--accent); color: #fff; border: none; padding: 11px 16px;
+      border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.92rem;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-ghost { background: var(--surface-2); color: var(--text); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
-    .watcher-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; }
+
+    .watcher-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
     .watcher-row:last-child { border-bottom: none; padding-bottom: 0; }
     .badge { display: inline-block; margin-top: 6px; font-size: 0.75rem; padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .badge.ok { margin-top: 0; background: rgba(16,185,129,0.15); color: var(--ok); }
-    code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; }
-    nav.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 50; }
+    .badge.ok { margin-top: 0; background: var(--ok-soft); color: var(--ok); }
+    .badge.err { margin-top: 0; background: var(--danger-soft); color: var(--danger); }
+
+    code {
+      background: var(--surface-2); padding: 2px 6px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em;
+    }
+
+    .health-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .health-pill {
+      font-size: 0.78rem; font-weight: 600; padding: 4px 9px; border-radius: 99px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    }
+    .health-pill.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(16, 185, 129, 0.3); }
+    .health-pill.err { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
+    .ai-status-box { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.88rem; line-height: 1.45; }
+    .ai-status-box:empty { display: none; }
+
+    nav.bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 50;
+    }
     nav.bottom-bar .nav-btn { flex-direction: column; gap: 4px; font-size: 0.75rem; padding: 6px 12px; align-items: center; }
+
     .view { display: none; }
     .view.active { display: block; }
-    @media (min-width: 768px) { nav.sidebar { display: flex; } nav.bottom-bar { display: none; } main { padding: 32px 32px 48px; } .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .ai-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 52px;
+      padding: 0 18px 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.42), 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37, 99, 235, 0.5); }
+    .ai-fab:active { transform: scale(0.95); }
+    .ai-fab svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .ai-fab-dot {
+      position: absolute; top: 3px; right: 3px; width: 11px; height: 11px;
+      border-radius: 50%; background: var(--warn); border: 2px solid var(--bg);
+    }
+    .ai-fab-dot.ready { background: var(--ok); }
+    body.ai-open .ai-fab { opacity: 0; pointer-events: none; transform: scale(0.85); }
+
+    .ai-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(2, 6, 23, 0.58);
+      backdrop-filter: blur(3px);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .ai-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .ai-sheet {
+      position: fixed; z-index: 80;
+      left: 0; right: 0; bottom: 0;
+      height: 88vh; height: 88dvh; max-height: 88dvh;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.35);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: translateY(104%);
+      pointer-events: none;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ai-sheet.open { transform: translateY(0); pointer-events: auto; }
+
+    .ai-header {
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .ai-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ai-title-wrap img { width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+    .ai-title { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+    .ai-subtitle { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ai-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .ai-icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.95rem;
+    }
+    .ai-icon-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(59, 130, 246, 0.35); }
+
+    .ai-context-bar {
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .ai-ctx-toggle {
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+      color: var(--text); font-weight: 500; user-select: none; min-width: 0;
+    }
+    .ai-ctx-toggle input { accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; }
+    .ai-ctx-tab { color: var(--accent); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .ai-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .ai-messages {
+      flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 16px 14px; display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .ai-empty {
+      margin: auto 0; text-align: center; padding: 20px 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .ai-empty-icon { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); }
+    .ai-empty h3 { font-size: 1.08rem; font-weight: 700; }
+    .ai-empty p { font-size: 0.88rem; color: var(--muted); max-width: 310px; line-height: 1.45; }
+    .ai-suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; max-width: 360px; }
+    .ai-chip {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 8px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .ai-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    .ai-msg { display: flex; flex-direction: column; max-width: 88%; }
+    .ai-msg.user { align-self: flex-end; align-items: flex-end; }
+    .ai-msg.model { align-self: flex-start; align-items: flex-start; }
+    .ai-msg.error { align-self: stretch; max-width: 100%; }
+
+    .ai-bubble {
+      padding: 10px 13px; border-radius: 16px;
+      font-size: 0.93rem; line-height: 1.5; word-break: break-word;
+    }
+    .ai-msg.user .ai-bubble {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #fff; border-bottom-right-radius: 5px;
+      white-space: pre-wrap;
+    }
+    .ai-msg.model .ai-bubble {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-bottom-left-radius: 5px;
+    }
+    .ai-msg.error .ai-bubble {
+      background: var(--danger-soft); color: var(--text);
+      border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 14px; font-size: 0.86rem;
+    }
+    .ai-msg-meta { font-size: 0.7rem; color: var(--muted); margin-top: 4px; padding: 0 4px; }
+
+    .ai-p { margin-bottom: 8px; }
+    .ai-p:last-child { margin-bottom: 0; }
+    .ai-heading { font-weight: 700; font-size: 0.96rem; margin: 10px 0 5px; }
+    .ai-heading:first-child { margin-top: 0; }
+    .ai-list { margin: 4px 0 8px 18px; }
+    .ai-list:last-child { margin-bottom: 0; }
+    .ai-list li { margin-bottom: 4px; }
+    .ai-quote {
+      border-left: 3px solid var(--accent); padding: 4px 0 4px 10px;
+      margin: 6px 0; color: var(--muted);
+    }
+    .ai-code {
+      background: rgba(15, 23, 42, 0.25); padding: 1px 5px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84em;
+    }
+    [data-theme="light"] .ai-code { background: rgba(15, 23, 42, 0.08); }
+    .ai-pre {
+      background: #090e1a; color: #e2e8f0; border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 10px; overflow-x: auto; margin: 8px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; line-height: 1.45;
+    }
+    .ai-pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+    .ai-link { color: var(--accent); text-decoration: underline; }
+
+    .ai-typing { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; }
+    .ai-typing span {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
+      animation: aiPulse 1.2s infinite ease-in-out;
+    }
+    .ai-typing span:nth-child(2) { animation-delay: 0.16s; }
+    .ai-typing span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes aiPulse {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    .ai-history-panel {
+      position: absolute; inset: 0; z-index: 5;
+      background: var(--surface);
+      display: none; flex-direction: column;
+    }
+    .ai-history-panel.open { display: flex; }
+    .ai-history-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      font-size: 0.9rem; font-weight: 700;
+    }
+    .ai-history-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 14px; }
+    .ai-hist-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); margin-bottom: 8px;
+    }
+    .ai-hist-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .ai-hist-open {
+      flex: 1; min-width: 0; text-align: left; background: none; border: none;
+      color: var(--text); cursor: pointer; padding: 0;
+    }
+    .ai-hist-title { font-size: 0.88rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ai-hist-date { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .ai-composer {
+      flex-shrink: 0;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .ai-composer-row { display: flex; align-items: flex-end; gap: 8px; }
+    .ai-input {
+      flex: 1; min-width: 0; max-height: 120px; resize: none;
+      padding: 10px 13px; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 16px; line-height: 1.4; outline: none;
+    }
+    .ai-input:focus { border-color: var(--accent); }
+    .ai-send-btn {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; border: none;
+      background: var(--accent); color: #fff; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .ai-send-btn:active { transform: scale(0.95); }
+    .ai-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ai-send-btn svg { width: 19px; height: 19px; }
+    .ai-composer-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; color: var(--muted); margin-top: 5px; padding: 0 4px; min-height: 16px;
+    }
+
+    @media (min-width: 768px) {
+      nav.sidebar { display: flex; }
+      nav.bottom-bar { display: none; }
+      main { padding: 32px 32px 96px; }
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .ai-fab { right: 24px; bottom: 24px; height: 54px; }
+      .ai-sheet {
+        left: auto; right: 24px; bottom: 24px;
+        width: 420px; height: min(680px, calc(100dvh - 48px)); max-height: min(680px, calc(100dvh - 48px));
+        border: 1px solid var(--border); border-radius: 20px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+        transform: translateY(20px) scale(0.96); opacity: 0;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+      }
+      .ai-sheet.open { transform: translateY(0) scale(1); opacity: 1; }
+      .ai-composer { padding-bottom: 12px; }
+      .ai-backdrop { background: rgba(2, 6, 23, 0.22); backdrop-filter: none; }
+    }
   </style>
 </head>
 <body>
@@ -91,6 +402,7 @@
       <button type="button" class="nav-btn" data-tab="watcher">👁️ Oldalkövető</button>
       <button type="button" class="nav-btn" data-tab="settings">⚙️ Beállítások</button>
     </nav>
+
     <main>
       <header>
         <h1 id="page-title">Időjárás</h1>
@@ -98,6 +410,7 @@
           <button type="button" class="icon-btn" id="theme-toggle" title="Világos / Sötét mód" aria-label="Téma váltása">☀️</button>
         </div>
       </header>
+
       <section id="tab-weather" class="view active">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
@@ -115,6 +428,7 @@
           <div id="weather-forecast" class="muted">Előrejelzés betöltése...</div>
         </div>
       </section>
+
       <section id="tab-news" class="view">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -124,6 +438,7 @@
           <div id="news-list" class="muted">Hírek betöltése...</div>
         </div>
       </section>
+
       <section id="tab-watcher" class="view">
         <div class="card">
           <h2>Új oldal követése</h2>
@@ -140,7 +455,38 @@
           <div id="watcher-list"></div>
         </div>
       </section>
+
       <section id="tab-settings" class="view">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+            <h2 style="margin-bottom:0;">Pulse AI asszisztens</h2>
+            <span id="ai-conn-badge" class="badge err">Nincs kulcs</span>
+          </div>
+          <p class="muted" style="margin-bottom:12px;">
+            A <code>PULSE_TOKEN</code> csak ezen a készüléken (<code>localStorage</code>) mentődik, soha nem kerül fel a GitHub repóba. Írd be egyszer iPhone-on és gépen is!
+          </p>
+
+          <label class="field-label" for="ai-worker-url">Cloudflare Worker URL</label>
+          <input type="url" id="ai-worker-url" placeholder="https://pulse-ai.karath-gergely.workers.dev" autocomplete="off" spellcheck="false" />
+
+          <label class="field-label" for="ai-token-input">Saját belépési kulcs (PULSE_TOKEN)</label>
+          <div class="input-with-btn">
+            <input type="password" id="ai-token-input" placeholder="Másold be a PULSE_TOKEN értékét" autocomplete="off" spellcheck="false" />
+            <button type="button" class="btn btn-ghost btn-sm" id="ai-token-vis-btn" aria-label="Kulcs mutatása">Mutat</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn" id="ai-save-test-btn" onclick="saveAndTestAiSettings()">Mentés és tesztelés</button>
+            <button type="button" class="btn btn-ghost" onclick="checkAiHealthOnly()">Csak /health ellenőrzés</button>
+            <button type="button" class="btn btn-danger" onclick="clearAiToken()">Kulcs törlése</button>
+          </div>
+
+          <div id="ai-settings-status" class="ai-status-box"></div>
+          <p class="muted" style="margin-top:10px; font-size:0.8rem;">
+            Jelenlegi böngésző-cím (<code>ALLOWED_ORIGIN</code>): <code id="ai-origin-hint"></code>
+          </p>
+        </div>
+
         <div class="card">
           <h2>iPhone Push Értesítések</h2>
           <p class="muted" style="margin-bottom:12px;">
@@ -152,6 +498,7 @@
           </div>
           <p class="muted" id="notif-status" style="margin-top:10px;"></p>
         </div>
+
         <div class="card">
           <h2>Bővíthetőség</h2>
           <p class="muted">
@@ -161,19 +508,117 @@
       </section>
     </main>
   </div>
+
   <nav class="bottom-bar" aria-label="Mobil navigáció">
     <button type="button" class="nav-btn active" data-tab="weather"><span>🌤️</span>Időjárás</button>
     <button type="button" class="nav-btn" data-tab="news"><span>📰</span>Hírek</button>
     <button type="button" class="nav-btn" data-tab="watcher"><span>👁️</span>Követő</button>
     <button type="button" class="nav-btn" data-tab="settings"><span>⚙️</span>Beállítás</button>
   </nav>
+
+  <button type="button" class="ai-fab" id="ai-fab" aria-label="Pulse AI megnyitása" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+    </svg>
+    <span>AI</span>
+    <span class="ai-fab-dot" id="ai-fab-dot" aria-hidden="true"></span>
+  </button>
+
+  <div class="ai-backdrop" id="ai-backdrop"></div>
+  <aside class="ai-sheet" id="ai-sheet" role="dialog" aria-modal="true" aria-labelledby="ai-sheet-title" aria-hidden="true">
+    <div class="ai-header">
+      <div class="ai-title-wrap">
+        <img src="./icon.svg" alt="" width="32" height="32" />
+        <div style="min-width:0;">
+          <div class="ai-title" id="ai-sheet-title">Pulse AI</div>
+          <div class="ai-subtitle" id="ai-model-label">Cloudflare Worker • Gemini</div>
+        </div>
+      </div>
+      <div class="ai-header-actions">
+        <button type="button" class="ai-icon-btn" id="ai-history-btn" title="Korábbi beszélgetések (D1)" aria-label="Beszélgetési előzmények">🕒</button>
+        <button type="button" class="ai-icon-btn" id="ai-new-btn" title="Új beszélgetés" aria-label="Új beszélgetés">➕</button>
+        <button type="button" class="ai-icon-btn" id="ai-close-btn" title="Bezárás" aria-label="Pulse AI bezárása">✕</button>
+      </div>
+    </div>
+
+    <div class="ai-context-bar">
+      <label class="ai-ctx-toggle">
+        <input type="checkbox" id="ai-attach-context" checked />
+        <span>Aktuális fül csatolása:</span>
+      </label>
+      <span class="ai-ctx-tab" id="ai-ctx-tab-label">Időjárás</span>
+    </div>
+
+    <div class="ai-body">
+      <div class="ai-messages" id="ai-messages"></div>
+
+      <div class="ai-history-panel" id="ai-history-panel" aria-label="Korábbi beszélgetések">
+        <div class="ai-history-head">
+          <span>Mentett beszélgetések</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="ai-history-close-btn">Vissza</button>
+        </div>
+        <div class="ai-history-list" id="ai-history-list"></div>
+      </div>
+    </div>
+
+    <div class="ai-composer">
+      <div class="ai-composer-row">
+        <textarea
+          id="ai-input"
+          class="ai-input"
+          rows="1"
+          maxlength="4000"
+          placeholder="Írj a Pulse AI-nak..."
+          aria-label="Üzenet a Pulse AI-nak"
+        ></textarea>
+        <button type="button" class="ai-send-btn" id="ai-send-btn" aria-label="Üzenet küldése">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+      <div class="ai-composer-meta">
+        <span id="ai-footer-note">A beszélgetések a saját D1 adatbázisodba mentődnek.</span>
+        <span id="ai-char-hint"></span>
+      </div>
+    </div>
+  </aside>
+
   <script>
+    const DEFAULT_WORKER_URL = 'https://pulse-ai.karath-gergely.workers.dev';
+    const STORAGE_KEYS = {
+      theme: 'theme',
+      watchers: 'watchers',
+      aiUrl: 'pulse_ai_url',
+      aiToken: 'pulse_ai_token',
+      aiAttachCtx: 'pulse_ai_attach_ctx'
+    };
+    const MAX_MESSAGE_CHARS = 4000;
+    const MAX_CONTEXT_CHARS = 5500;
+
     function safeGetStorage(key) { try { return localStorage.getItem(key); } catch { return null; } }
     function safeSetStorage(key, value) { try { localStorage.setItem(key, value); } catch {} }
+    function safeRemoveStorage(key) { try { localStorage.removeItem(key); } catch {} }
     function escapeHtml(str) {
-      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
-    function isValidHttpUrl(value) { try { const u = new URL(value); return u.protocol === 'http:' || u.protocol === 'https:'; } catch { return false; } }
+    function isValidHttpUrl(value) {
+      try { const u = new URL(value); return u.protocol === 'http:' || u.protocol === 'https:'; } catch { return false; }
+    }
+    function normalizeWorkerUrl(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return '';
+      try {
+        const u = new URL(trimmed);
+        const isLocal = u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1');
+        if (u.protocol !== 'https:' && !isLocal) return '';
+        const cleanPath = u.pathname.replace(/\/health\/?$/i, '').replace(/\/+$/, '');
+        return u.origin + cleanPath;
+      } catch { return ''; }
+    }
     function parseNewsDate(dateStr) {
       if (!dateStr) return '';
       const trimmed = String(dateStr).trim();
@@ -181,14 +626,67 @@
       const d = new Date(isoCandidate);
       return Number.isNaN(d.getTime()) ? trimmed : d.toLocaleString('hu-HU');
     }
+
+    function renderSafeMarkdown(rawText) {
+      const text = String(rawText ?? '').replace(/\r\n/g, '\n').replace(/\u0000/g, '');
+      const codeBlocks = [];
+      let processed = text.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, _lang, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(`<pre class="ai-pre"><code>${escapeHtml(code.replace(/\n$/, ''))}</code></pre>`);
+        return `\n\u0000CODEBLOCK_${idx}\u0000\n`;
+      });
+      const inlineCodes = [];
+      processed = processed.replace(/`([^`\n]+)`/g, (_, code) => {
+        const idx = inlineCodes.length;
+        inlineCodes.push(`<code class="ai-code">${escapeHtml(code)}</code>`);
+        return `\u0000INLINECODE_${idx}\u0000`;
+      });
+      processed = escapeHtml(processed);
+      processed = processed.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, escapedUrl) => {
+        const rawUrl = escapedUrl.replace(/&amp;/g, '&');
+        if (!isValidHttpUrl(rawUrl)) return label;
+        return `<a href="${escapedUrl}" target="_blank" rel="noopener noreferrer" class="ai-link">${label}</a>`;
+      });
+      processed = processed.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      processed = processed.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>');
+
+      const lines = processed.split('\n');
+      const htmlParts = [];
+      let listType = null;
+      const closeList = () => { if (listType) { htmlParts.push(`</${listType}>`); listType = null; } };
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+        if (!trimmed) { closeList(); continue; }
+        if (/^\u0000CODEBLOCK_\d+\u0000$/.test(trimmed)) { closeList(); htmlParts.push(trimmed); continue; }
+        const hMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+        if (hMatch) { closeList(); htmlParts.push(`<div class="ai-heading">${hMatch[2]}</div>`); continue; }
+        const bqMatch = trimmed.match(/^&gt;\s?(.+)$/);
+        if (bqMatch) { closeList(); htmlParts.push(`<blockquote class="ai-quote">${bqMatch[1]}</blockquote>`); continue; }
+        const ulMatch = trimmed.match(/^[-*•]\s+(.+)$/);
+        if (ulMatch) { if (listType !== 'ul') { closeList(); htmlParts.push('<ul class="ai-list">'); listType = 'ul'; } htmlParts.push(`<li>${ulMatch[1]}</li>`); continue; }
+        const olMatch = trimmed.match(/^\d+[.)]\s+(.+)$/);
+        if (olMatch) { if (listType !== 'ol') { closeList(); htmlParts.push('<ol class="ai-list">'); listType = 'ol'; } htmlParts.push(`<li>${olMatch[1]}</li>`); continue; }
+        closeList();
+        htmlParts.push(`<p class="ai-p">${line}</p>`);
+      }
+      closeList();
+      let out = htmlParts.join('');
+      out = out.replace(/\u0000INLINECODE_(\d+)\u0000/g, (_, idx) => inlineCodes[Number(idx)] || '');
+      out = out.replace(/\u0000CODEBLOCK_(\d+)\u0000/g, (_, idx) => codeBlocks[Number(idx)] || '');
+      return out;
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(err => console.error('SW regisztrációs hiba:', err));
       });
     }
+
     const html = document.documentElement;
     const themeBtn = document.getElementById('theme-toggle');
-    const savedTheme = safeGetStorage('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const savedTheme = safeGetStorage(STORAGE_KEYS.theme) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     applyTheme(savedTheme);
     function applyTheme(t) {
       const theme = t === 'light' ? 'light' : 'dark';
@@ -196,19 +694,24 @@
       themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
       const metaTheme = document.getElementById('theme-color-meta');
       if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f4f6f9');
-      safeSetStorage('theme', theme);
+      safeSetStorage(STORAGE_KEYS.theme, theme);
     }
     themeBtn.addEventListener('click', () => applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
     const titles = { weather: 'Időjárás', news: 'Hírösszefoglaló', watcher: 'Oldalkövető', settings: 'Beállítások' };
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tab = btn.dataset.tab;
-        if (!titles[tab]) return;
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-        document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + tab));
-        document.getElementById('page-title').textContent = titles[tab];
-      });
-    });
+    let currentTab = 'weather';
+    function switchTab(tab) {
+      if (!titles[tab]) return;
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + tab));
+      document.getElementById('page-title').textContent = titles[tab];
+      const ctxLabel = document.getElementById('ai-ctx-tab-label');
+      if (ctxLabel) ctxLabel.textContent = titles[tab];
+      if (!aiMessagesState.length && !aiBusy) renderAiMessages();
+    }
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
     const wmoMap = {
       0: 'Derült', 1: 'Többnyire derült', 2: 'Részben felhős', 3: 'Borult',
       45: 'Ködös', 48: 'Zúzmarás köd',
@@ -221,6 +724,7 @@
       85: 'Gyenge hózápor', 86: 'Erős hózápor',
       95: 'Zivatar', 96: 'Zivatar jégesővel', 99: 'Heves zivatar jégesővel'
     };
+    let latestWeatherSummary = '';
     async function loadWeather() {
       const descEl = document.getElementById('weather-desc');
       const forecastEl = document.getElementById('weather-forecast');
@@ -232,22 +736,35 @@
         const data = await res.json();
         if (!data.current || !data.daily) throw new Error('Hiányzó időjárás-adat');
         const c = data.current;
+        const currentDesc = wmoMap[c.weather_code] || 'Változékony';
         document.getElementById('weather-temp').textContent = Math.round(c.temperature_2m) + '°C';
-        descEl.textContent = wmoMap[c.weather_code] || 'Változékony';
+        descEl.textContent = currentDesc;
         document.getElementById('weather-meta').innerHTML = `<span>💧 Páratartalom: <strong>${escapeHtml(c.relative_humidity_2m)}%</strong></span><span>💨 Szél: <strong>${Math.round(c.wind_speed_10m)} km/h</strong></span>`;
         let fcHtml = '';
+        const fcLines = [];
         for (let i = 1; i < data.daily.time.length; i++) {
           const dayLabel = new Date(data.daily.time[i] + 'T12:00:00').toLocaleDateString('hu-HU', { weekday: 'short', month: 'short', day: 'numeric' });
           const label = wmoMap[data.daily.weather_code[i]] || 'Változékony';
-          fcHtml += `<div class="forecast-row"><span>${escapeHtml(dayLabel)}</span><span>${escapeHtml(label)}</span><strong>${Math.round(data.daily.temperature_2m_min[i])}° / ${Math.round(data.daily.temperature_2m_max[i])}°C</strong></div>`;
+          const tMin = Math.round(data.daily.temperature_2m_min[i]);
+          const tMax = Math.round(data.daily.temperature_2m_max[i]);
+          fcLines.push(`- ${dayLabel}: ${label}, ${tMin}°C / ${tMax}°C`);
+          fcHtml += `<div class="forecast-row"><span>${escapeHtml(dayLabel)}</span><span>${escapeHtml(label)}</span><strong>${tMin}° / ${tMax}°C</strong></div>`;
         }
         forecastEl.innerHTML = fcHtml;
+        latestWeatherSummary = [
+          `Helyszín: Lukácsháza`,
+          `Jelenleg: ${Math.round(c.temperature_2m)}°C, ${currentDesc}, páratartalom ${c.relative_humidity_2m}%, szél ${Math.round(c.wind_speed_10m)} km/h.`,
+          `Következő 3 nap:`, ...fcLines
+        ].join('\n');
       } catch (e) {
         console.error('Időjárás hiba:', e);
         descEl.textContent = 'Nem sikerült betölteni az időjárást.';
         forecastEl.textContent = 'Próbáld meg később újra a Frissítés gombbal.';
+        latestWeatherSummary = '';
       }
     }
+
+    let latestNewsItems = [];
     async function loadNews() {
       const box = document.getElementById('news-list');
       box.textContent = 'Betöltés...';
@@ -257,17 +774,24 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) throw new Error('Üres vagy hibás RSS válasz');
-        box.innerHTML = data.items.slice(0, 8).map(item => {
-          const safeLink = isValidHttpUrl(item.link) ? escapeHtml(item.link) : '#';
+        latestNewsItems = data.items.slice(0, 8).map(item => ({
+          title: String(item.title || '').trim(),
+          pubDate: parseNewsDate(item.pubDate),
+          link: isValidHttpUrl(item.link) ? String(item.link) : ''
+        }));
+        box.innerHTML = latestNewsItems.map(item => {
+          const safeLink = item.link ? escapeHtml(item.link) : '#';
           const targetAttr = safeLink !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '';
-          return `<div class="news-item"><a href="${safeLink}"${targetAttr}>${escapeHtml(item.title)}</a><div class="news-meta">${escapeHtml(parseNewsDate(item.pubDate))}</div></div>`;
+          return `<div class="news-item"><a href="${safeLink}"${targetAttr}>${escapeHtml(item.title)}</a><div class="news-meta">${escapeHtml(item.pubDate)}</div></div>`;
         }).join('');
       } catch (e) {
         console.error('Hírek hiba:', e);
         box.textContent = 'Hírek betöltése sikertelen (ellenőrizd a netkapcsolatot).';
+        latestNewsItems = [];
       }
     }
-    function loadWatchers() { try { const parsed = JSON.parse(safeGetStorage('watchers') || '[]'); return Array.isArray(parsed) ? parsed : []; } catch { return []; } }
+
+    function loadWatchers() { try { const parsed = JSON.parse(safeGetStorage(STORAGE_KEYS.watchers) || '[]'); return Array.isArray(parsed) ? parsed : []; } catch { return []; } }
     let watchers = loadWatchers();
     function renderWatchers() {
       const el = document.getElementById('watcher-list');
@@ -281,13 +805,14 @@
       if (!name || !url) return alert('Add meg a nevet és az URL-t is!');
       if (!isValidHttpUrl(url)) return alert('Érvényes http:// vagy https:// kezdetű URL-t adj meg!');
       watchers.push({ name, url, keyword, added: Date.now() });
-      safeSetStorage('watchers', JSON.stringify(watchers));
+      safeSetStorage(STORAGE_KEYS.watchers, JSON.stringify(watchers));
       document.getElementById('watch-name').value = '';
       document.getElementById('watch-url').value = '';
       document.getElementById('watch-keyword').value = '';
       renderWatchers();
     }
-    function removeWatcher(i) { watchers.splice(i, 1); safeSetStorage('watchers', JSON.stringify(watchers)); renderWatchers(); }
+    function removeWatcher(i) { watchers.splice(i, 1); safeSetStorage(STORAGE_KEYS.watchers, JSON.stringify(watchers)); renderWatchers(); }
+
     function updateNotifStatus(text) { const st = document.getElementById('notif-status'); if (st) st.textContent = text; }
     function initNotifStatus() {
       if (!('Notification' in window)) updateNotifStatus('Ez a böngésző/nézet nem támogatja az értesítéseket. iPhone-on add hozzá a Főképernyőhöz!');
@@ -316,7 +841,455 @@
         updateNotifStatus('✅ Teszt értesítés elküldve!');
       } catch (e) { console.error('Teszt értesítés hiba:', e); updateNotifStatus('❌ Nem sikerült elküldeni a teszt értesítést.'); }
     }
+
+    const AI_QUICK_PROMPTS = {
+      weather: ['Vigyek ma esernyőt?', 'Foglald össze a következő 3 napot', 'Milyen ruhában érdemes kimenni?'],
+      news: ['Foglald össze a 3 legfontosabb hírt', 'Mi tűnik ma a leglényegesebb témának?', 'Csoportosítsd a híreket röviden'],
+      watcher: ['Milyen oldalakat figyelek most?', 'Adj tippet jobb kulcsszavakhoz', 'Mit érdemes még hozzáadnom?'],
+      settings: ['Miben tudsz segíteni a Pulse-ban?', 'Hogyan működnek az iPhone értesítések?', 'Adj 3 gyors tippet mára']
+    };
+    let currentConversationId = null;
+    let activeModelLabel = 'Cloudflare Worker • Gemini';
+    let aiMessagesState = [];
+    let aiBusy = false;
+    let aiIsOpen = false;
+    let historyOpen = false;
+
+    function getAiUrl() { return normalizeWorkerUrl(safeGetStorage(STORAGE_KEYS.aiUrl) || DEFAULT_WORKER_URL) || DEFAULT_WORKER_URL; }
+    function getAiToken() { return (safeGetStorage(STORAGE_KEYS.aiToken) || '').trim(); }
+    function updateAiIndicators() {
+      const hasToken = Boolean(getAiToken());
+      const badge = document.getElementById('ai-conn-badge');
+      const dot = document.getElementById('ai-fab-dot');
+      if (badge) { badge.textContent = hasToken ? 'Kulcs mentve' : 'Nincs kulcs'; badge.className = hasToken ? 'badge ok' : 'badge err'; }
+      if (dot) dot.classList.toggle('ready', hasToken);
+    }
+    function buildTabContext() {
+      const tabTitle = titles[currentTab] || currentTab;
+      let summary = '';
+      if (currentTab === 'weather') {
+        summary = latestWeatherSummary || 'Az időjárás-adatok jelenleg még nem töltődtek be.';
+      } else if (currentTab === 'news') {
+        summary = latestNewsItems.length
+          ? 'Aktuális Telex hírek:\n' + latestNewsItems.map((it, idx) => `${idx + 1}. ${it.title}${it.pubDate ? ` (${it.pubDate})` : ''}`).join('\n')
+          : 'A hírek jelenleg még nem töltődtek be.';
+      } else if (currentTab === 'watcher') {
+        summary = watchers.length
+          ? 'Figyelt oldalak listája:\n' + watchers.map((w, idx) => `${idx + 1}. ${w.name} — ${w.url}${w.keyword ? ` [kulcsszó: ${w.keyword}]` : ''}`).join('\n')
+          : 'Még nincs felvett figyelt oldal.';
+      } else {
+        const notifPerm = ('Notification' in window) ? Notification.permission : 'nem támogatott';
+        summary = `Aktív téma: ${html.getAttribute('data-theme')}, értesítési engedély: ${notifPerm}, Worker cím: ${getAiUrl()}.`;
+      }
+      return { tab: tabTitle, summary: summary.slice(0, MAX_CONTEXT_CHARS) };
+    }
+    function renderAiSettingsInit() {
+      const urlInput = document.getElementById('ai-worker-url');
+      const tokenInput = document.getElementById('ai-token-input');
+      const originHint = document.getElementById('ai-origin-hint');
+      const visBtn = document.getElementById('ai-token-vis-btn');
+      if (urlInput) urlInput.value = getAiUrl();
+      if (tokenInput) tokenInput.value = getAiToken();
+      if (originHint) originHint.textContent = window.location.origin;
+      if (visBtn && tokenInput) {
+        visBtn.addEventListener('click', () => {
+          const isPwd = tokenInput.type === 'password';
+          tokenInput.type = isPwd ? 'text' : 'password';
+          visBtn.textContent = isPwd ? 'Elrejt' : 'Mutat';
+        });
+      }
+      updateAiIndicators();
+    }
+    function renderHealthResult(box, data, extraHtml = '') {
+      const pills = [
+        { label: 'GEMINI_API_KEY', ok: Boolean(data.hasGeminiKey) },
+        { label: 'PULSE_TOKEN', ok: Boolean(data.hasToken) },
+        { label: 'D1 adatbázis', ok: Boolean(data.hasDb) },
+        { label: 'ALLOWED_ORIGIN', ok: Boolean(data.hasAllowedOrigin) }
+      ].map(p => `<span class="health-pill ${p.ok ? 'ok' : 'err'}">${p.ok ? '✅' : '❌'} ${escapeHtml(p.label)}</span>`).join('');
+      const modelText = data.model ? `Aktív modell: <code>${escapeHtml(data.model)}</code>` : '';
+      box.innerHTML = `<div><strong>/health válasz elérve</strong> ${modelText ? '• ' + modelText : ''}</div><div class="health-pills">${pills}</div>${extraHtml}`;
+    }
+    async function checkAiHealthOnly() {
+      const urlInput = document.getElementById('ai-worker-url');
+      const statusBox = document.getElementById('ai-settings-status');
+      const workerUrl = normalizeWorkerUrl(urlInput?.value || getAiUrl());
+      if (!workerUrl) { statusBox.textContent = '❌ Érvénytelen Worker URL. Használj https://... címet!'; return null; }
+      if (urlInput) urlInput.value = workerUrl;
+      safeSetStorage(STORAGE_KEYS.aiUrl, workerUrl);
+      statusBox.textContent = '⏳ /health ellenőrzése...';
+      try {
+        const res = await fetch(`${workerUrl}/health`, { cache: 'no-store' });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) throw new Error(`HTTP ${res.status}`);
+        if (data.model) {
+          activeModelLabel = data.model;
+          const ml = document.getElementById('ai-model-label');
+          if (ml) ml.textContent = activeModelLabel;
+        }
+        renderHealthResult(statusBox, data);
+        return data;
+      } catch (err) {
+        console.error('/health hiba:', err);
+        statusBox.innerHTML = `❌ Nem érhető el a <code>${escapeHtml(workerUrl)}/health</code> végpont. Ellenőrizd a Worker címet, a netkapcsolatot, vagy az <code>ALLOWED_ORIGIN</code> értékét (<code>${escapeHtml(window.location.origin)}</code>).`;
+        return null;
+      }
+    }
+    async function saveAndTestAiSettings() {
+      const urlInput = document.getElementById('ai-worker-url');
+      const tokenInput = document.getElementById('ai-token-input');
+      const statusBox = document.getElementById('ai-settings-status');
+      const btn = document.getElementById('ai-save-test-btn');
+      const workerUrl = normalizeWorkerUrl(urlInput?.value || '');
+      const token = (tokenInput?.value || '').trim();
+      if (!workerUrl) { statusBox.textContent = '❌ Adj meg egy érvényes https:// kezdetű Cloudflare Worker címet!'; return; }
+      if (!token) { statusBox.textContent = '❌ Másold be a PULSE_TOKEN értékét is!'; return; }
+      if (urlInput) urlInput.value = workerUrl;
+      safeSetStorage(STORAGE_KEYS.aiUrl, workerUrl);
+      safeSetStorage(STORAGE_KEYS.aiToken, token);
+      updateAiIndicators();
+      if (btn) btn.disabled = true;
+      statusBox.textContent = '⏳ Kapcsolat és kulcs tesztelése...';
+      try {
+        const healthData = await checkAiHealthOnly();
+        if (!healthData) return;
+        const authRes = await fetch(`${workerUrl}/api/conversations`, {
+          method: 'GET',
+          headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store'
+        });
+        const authData = await authRes.json().catch(() => null);
+        if (authRes.status === 401) {
+          renderHealthResult(statusBox, healthData, '<div style="margin-top:8px; color:var(--danger);">❌ <strong>A PULSE_TOKEN nem egyezik</strong> a Cloudflare Worker Secret értékével (HTTP 401).</div>');
+          return;
+        }
+        if (authRes.status === 403) {
+          renderHealthResult(statusBox, healthData, `<div style="margin-top:8px; color:var(--danger);">❌ <strong>CORS / Origin tiltva (HTTP 403).</strong> Írd be ezt az <code>ALLOWED_ORIGIN</code> változóba a Cloudflare-ben: <code>${escapeHtml(window.location.origin)}</code></div>`);
+          return;
+        }
+        if (!authRes.ok) {
+          renderHealthResult(statusBox, healthData, `<div style="margin-top:8px; color:var(--danger);">❌ Hiba a hitelesített tesztnél: ${escapeHtml(authData?.error || 'HTTP ' + authRes.status)}</div>`);
+          return;
+        }
+        const convCount = Array.isArray(authData?.conversations) ? authData.conversations.length : 0;
+        const dbMsg = authData?.savedToDb
+          ? `D1 kapcsolat él (${convCount} mentett beszélgetés).`
+          : 'A token rendben van, de a D1 adatbázis nincs bekötve (<code>DB</code> binding).';
+        renderHealthResult(statusBox, healthData, `<div style="margin-top:8px; color:var(--ok);">✅ <strong>Minden kész, belépés sikeres!</strong> ${dbMsg}</div>`);
+      } catch (err) {
+        console.error('AI teszt hiba:', err);
+        statusBox.innerHTML = `❌ Hálózati vagy CORS hiba történt. Ellenőrizd, hogy a Cloudflare <code>ALLOWED_ORIGIN</code> mezőjében pontosan ez szerepel-e: <code>${escapeHtml(window.location.origin)}</code>`;
+      } finally { if (btn) btn.disabled = false; }
+    }
+    function clearAiToken() {
+      safeRemoveStorage(STORAGE_KEYS.aiToken);
+      const tokenInput = document.getElementById('ai-token-input');
+      const statusBox = document.getElementById('ai-settings-status');
+      if (tokenInput) tokenInput.value = '';
+      currentConversationId = null;
+      aiMessagesState = [];
+      updateAiIndicators();
+      renderAiMessages();
+      if (statusBox) statusBox.textContent = '🗑️ A PULSE_TOKEN törölve lett erről a készülékről.';
+    }
+    function openAiSheet() {
+      aiIsOpen = true;
+      document.body.classList.add('ai-open');
+      document.getElementById('ai-backdrop').classList.add('open');
+      const sheet = document.getElementById('ai-sheet');
+      sheet.classList.add('open');
+      sheet.setAttribute('aria-hidden', 'false');
+      document.getElementById('ai-fab').setAttribute('aria-expanded', 'true');
+      document.getElementById('ai-ctx-tab-label').textContent = titles[currentTab] || currentTab;
+      renderAiMessages();
+      if (getAiToken() && !historyOpen && window.matchMedia('(min-width: 768px)').matches) {
+        setTimeout(() => document.getElementById('ai-input')?.focus(), 120);
+      }
+    }
+    function closeAiSheet() {
+      aiIsOpen = false;
+      historyOpen = false;
+      document.body.classList.remove('ai-open');
+      document.getElementById('ai-backdrop').classList.remove('open');
+      const sheet = document.getElementById('ai-sheet');
+      sheet.classList.remove('open');
+      sheet.setAttribute('aria-hidden', 'true');
+      document.getElementById('ai-fab').setAttribute('aria-expanded', 'false');
+      document.getElementById('ai-history-panel').classList.remove('open');
+      document.getElementById('ai-history-btn').classList.remove('active');
+    }
+    function startNewConversation() {
+      if (aiBusy) return;
+      currentConversationId = null;
+      aiMessagesState = [];
+      historyOpen = false;
+      document.getElementById('ai-history-panel').classList.remove('open');
+      document.getElementById('ai-history-btn').classList.remove('active');
+      const note = document.getElementById('ai-footer-note');
+      if (note) note.textContent = 'Új beszélgetés indul • D1 mentés aktív.';
+      renderAiMessages();
+    }
+    function scrollAiToBottom() {
+      const box = document.getElementById('ai-messages');
+      if (!box) return;
+      requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+    }
+    function renderAiMessages() {
+      const box = document.getElementById('ai-messages');
+      if (!box) return;
+      const hasToken = Boolean(getAiToken());
+      if (!aiMessagesState.length && !aiBusy) {
+        if (!hasToken) {
+          box.innerHTML = `<div class="ai-empty"><img src="./icon.svg" alt="" class="ai-empty-icon" width="52" height="52" /><h3>Állítsd be egyszer a Pulse AI-t</h3><p>A chat a saját Cloudflare Workereden fut. Add meg a <code>PULSE_TOKEN</code> kulcsodat a Beállítások fülön, és már kérdezhetsz is.</p><button type="button" class="btn" id="ai-goto-settings-btn">Beállítások megnyitása</button></div>`;
+          document.getElementById('ai-goto-settings-btn')?.addEventListener('click', () => {
+            closeAiSheet();
+            switchTab('settings');
+            setTimeout(() => document.getElementById('ai-token-input')?.focus(), 160);
+          });
+          return;
+        }
+        const prompts = AI_QUICK_PROMPTS[currentTab] || AI_QUICK_PROMPTS.settings;
+        box.innerHTML = `<div class="ai-empty"><img src="./icon.svg" alt="" class="ai-empty-icon" width="52" height="52" /><h3>Miben segíthetek?</h3><p>Kérdezz bármit — vagy hagyhatod bekapcsolva a fenti kapcsolót, és látom a(z) <strong>${escapeHtml(titles[currentTab] || '')}</strong> fül adatait is.</p><div class="ai-suggestions" id="ai-suggestions"></div></div>`;
+        const sugBox = document.getElementById('ai-suggestions');
+        prompts.forEach(promptText => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'ai-chip';
+          chip.textContent = promptText;
+          chip.addEventListener('click', () => {
+            const input = document.getElementById('ai-input');
+            if (input) { input.value = promptText; autoResizeAiInput(); }
+            sendAiMessage();
+          });
+          sugBox.appendChild(chip);
+        });
+        return;
+      }
+      box.innerHTML = '';
+      aiMessagesState.forEach(msg => {
+        const row = document.createElement('div');
+        row.className = `ai-msg ${msg.role}`;
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-bubble';
+        if (msg.role === 'user') bubble.textContent = msg.content;
+        else if (msg.role === 'model') bubble.innerHTML = renderSafeMarkdown(msg.content);
+        else {
+          const textDiv = document.createElement('div');
+          textDiv.textContent = msg.content;
+          bubble.appendChild(textDiv);
+          if (msg.restoreText) {
+            const retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'btn btn-ghost btn-sm';
+            retryBtn.style.marginTop = '8px';
+            retryBtn.textContent = 'Üzenet visszamásolása a mezőbe';
+            retryBtn.addEventListener('click', () => {
+              const input = document.getElementById('ai-input');
+              if (input) { input.value = msg.restoreText; autoResizeAiInput(); input.focus(); }
+            });
+            bubble.appendChild(retryBtn);
+          }
+        }
+        row.appendChild(bubble);
+        if (msg.meta) {
+          const meta = document.createElement('div');
+          meta.className = 'ai-msg-meta';
+          meta.textContent = msg.meta;
+          row.appendChild(meta);
+        }
+        box.appendChild(row);
+      });
+      if (aiBusy) {
+        const row = document.createElement('div');
+        row.className = 'ai-msg model';
+        row.innerHTML = '<div class="ai-bubble"><div class="ai-typing" aria-label="Gondolkodom"><span></span><span></span><span></span></div></div>';
+        box.appendChild(row);
+      }
+      scrollAiToBottom();
+    }
+    function autoResizeAiInput() {
+      const input = document.getElementById('ai-input');
+      const hint = document.getElementById('ai-char-hint');
+      if (!input) return;
+      input.style.height = 'auto';
+      input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+      if (hint) {
+        const len = input.value.length;
+        hint.textContent = len > 3500 ? `${len} / ${MAX_MESSAGE_CHARS}` : '';
+      }
+    }
+    async function sendAiMessage() {
+      if (aiBusy) return;
+      const input = document.getElementById('ai-input');
+      const sendBtn = document.getElementById('ai-send-btn');
+      const note = document.getElementById('ai-footer-note');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      if (!getAiToken()) {
+        aiMessagesState.push({ role: 'error', content: 'Nincs beállítva a PULSE_TOKEN. Nyisd meg a Beállítások fület és mentsd el a kulcsodat!', restoreText: text });
+        renderAiMessages();
+        return;
+      }
+      if (text.length > MAX_MESSAGE_CHARS) {
+        aiMessagesState.push({ role: 'error', content: `Az üzenet túl hosszú (maximum ${MAX_MESSAGE_CHARS} karakter).`, restoreText: text });
+        renderAiMessages();
+        return;
+      }
+      const attachCtx = Boolean(document.getElementById('ai-attach-context')?.checked);
+      const contextPayload = attachCtx ? buildTabContext() : null;
+      aiMessagesState.push({ role: 'user', content: text, meta: attachCtx && contextPayload ? `Kontextus: ${contextPayload.tab}` : '' });
+      if (input) { input.value = ''; autoResizeAiInput(); }
+      aiBusy = true;
+      if (sendBtn) sendBtn.disabled = true;
+      renderAiMessages();
+      try {
+        const res = await fetch(`${getAiUrl()}/api/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getAiToken()}` },
+          body: JSON.stringify({ message: text, conversationId: currentConversationId || undefined, context: contextPayload })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) {
+          let errMsg = data?.error || `Hiba történt (HTTP ${res.status}).`;
+          if (res.status === 401) errMsg += ' Ellenőrizd a PULSE_TOKEN értékét a Beállítások fülön.';
+          else if (res.status === 403) errMsg += ` Ellenőrizd az ALLOWED_ORIGIN értéket: ${window.location.origin}`;
+          throw Object.assign(new Error(errMsg), { isApiError: true });
+        }
+        if (data?.conversationId) currentConversationId = data.conversationId;
+        if (data?.model) {
+          activeModelLabel = data.model;
+          const ml = document.getElementById('ai-model-label');
+          if (ml) ml.textContent = activeModelLabel;
+        }
+        aiMessagesState.push({ role: 'model', content: data?.reply || 'Üres válasz érkezett.', meta: data?.savedToDb === false ? 'Nem mentődött D1-be (DB binding?)' : '' });
+        if (note) note.textContent = data?.savedToDb ? 'Elmentve a D1 adatbázisba.' : 'Figyelem: D1 mentés nem történt (ellenőrizd a DB bindingot).';
+      } catch (err) {
+        console.error('AI chat hiba:', err);
+        const msg = err?.isApiError ? err.message : 'Nem sikerült elérni a Pulse AI Workert (hálózati vagy CORS hiba).';
+        aiMessagesState.push({ role: 'error', content: msg, restoreText: text });
+      } finally {
+        aiBusy = false;
+        if (sendBtn) sendBtn.disabled = false;
+        renderAiMessages();
+      }
+    }
+    async function toggleHistoryPanel() {
+      const panel = document.getElementById('ai-history-panel');
+      const btn = document.getElementById('ai-history-btn');
+      historyOpen = !historyOpen;
+      panel.classList.toggle('open', historyOpen);
+      btn.classList.toggle('active', historyOpen);
+      if (historyOpen) await loadConversationsList();
+    }
+    async function loadConversationsList() {
+      const listEl = document.getElementById('ai-history-list');
+      if (!getAiToken()) { listEl.innerHTML = '<p class="muted" style="padding:12px;">Először add meg a PULSE_TOKEN kulcsodat a Beállítások fülön.</p>'; return; }
+      listEl.innerHTML = '<p class="muted" style="padding:12px;">Betöltés...</p>';
+      try {
+        const res = await fetch(`${getAiUrl()}/api/conversations`, { headers: { Authorization: `Bearer ${getAiToken()}` }, cache: 'no-store' });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+        if (!data?.savedToDb) { listEl.innerHTML = '<p class="muted" style="padding:12px;">A D1 adatbázis (<code>DB</code> binding) még nincs csatolva a Workerhez.</p>'; return; }
+        const convs = Array.isArray(data.conversations) ? data.conversations : [];
+        if (!convs.length) { listEl.innerHTML = '<p class="muted" style="padding:12px;">Még nincs mentett beszélgetés.</p>'; return; }
+        listEl.innerHTML = '';
+        convs.forEach(conv => {
+          const item = document.createElement('div');
+          item.className = 'ai-hist-item' + (conv.id === currentConversationId ? ' active' : '');
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'ai-hist-open';
+          const dateLabel = conv.updated_at ? new Date(conv.updated_at).toLocaleString('hu-HU') : '';
+          openBtn.innerHTML = `<div class="ai-hist-title">${escapeHtml(conv.title || 'Beszélgetés')}</div><div class="ai-hist-date">${escapeHtml(dateLabel)}</div>`;
+          openBtn.addEventListener('click', () => loadConversationMessages(conv.id));
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger btn-sm';
+          delBtn.textContent = 'Törlés';
+          let confirmTimer = null;
+          delBtn.addEventListener('click', async () => {
+            if (delBtn.dataset.confirm !== '1') {
+              delBtn.dataset.confirm = '1';
+              delBtn.textContent = 'Biztos?';
+              confirmTimer = setTimeout(() => { delBtn.dataset.confirm = ''; delBtn.textContent = 'Törlés'; }, 3000);
+              return;
+            }
+            if (confirmTimer) clearTimeout(confirmTimer);
+            delBtn.disabled = true;
+            await deleteConversation(conv.id);
+          });
+          item.appendChild(openBtn);
+          item.appendChild(delBtn);
+          listEl.appendChild(item);
+        });
+      } catch (err) {
+        console.error('Előzmények hiba:', err);
+        listEl.innerHTML = `<p class="muted" style="padding:12px; color:var(--danger);">❌ ${escapeHtml(err.message || 'Nem sikerült betölteni az előzményeket.')}</p>`;
+      }
+    }
+    async function loadConversationMessages(convId) {
+      if (aiBusy) return;
+      const listEl = document.getElementById('ai-history-list');
+      try {
+        const res = await fetch(`${getAiUrl()}/api/conversations/${encodeURIComponent(convId)}/messages`, { headers: { Authorization: `Bearer ${getAiToken()}` }, cache: 'no-store' });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+        currentConversationId = convId;
+        aiMessagesState = (Array.isArray(data?.messages) ? data.messages : []).map(m => ({ role: m.role === 'model' ? 'model' : 'user', content: String(m.content || ''), meta: m.tab_context ? `Kontextus: ${m.tab_context}` : '' }));
+        historyOpen = false;
+        document.getElementById('ai-history-panel').classList.remove('open');
+        document.getElementById('ai-history-btn').classList.remove('active');
+        const note = document.getElementById('ai-footer-note');
+        if (note) note.textContent = 'Korábbi beszélgetés betöltve a D1-ből.';
+        renderAiMessages();
+      } catch (err) {
+        console.error('Üzenetek betöltési hiba:', err);
+        listEl.innerHTML = `<p class="muted" style="padding:12px; color:var(--danger);">❌ ${escapeHtml(err.message || 'Nem sikerült megnyitni a beszélgetést.')}</p>`;
+      }
+    }
+    async function deleteConversation(convId) {
+      try {
+        const res = await fetch(`${getAiUrl()}/api/conversations/${encodeURIComponent(convId)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${getAiToken()}` } });
+        if (!res.ok) { const data = await res.json().catch(() => null); throw new Error(data?.error || `HTTP ${res.status}`); }
+        if (currentConversationId === convId) { currentConversationId = null; aiMessagesState = []; renderAiMessages(); }
+        await loadConversationsList();
+      } catch (err) {
+        console.error('Törlési hiba:', err);
+        await loadConversationsList();
+      }
+    }
+    function initAiEvents() {
+      document.getElementById('ai-fab')?.addEventListener('click', openAiSheet);
+      document.getElementById('ai-backdrop')?.addEventListener('click', closeAiSheet);
+      document.getElementById('ai-close-btn')?.addEventListener('click', closeAiSheet);
+      document.getElementById('ai-new-btn')?.addEventListener('click', startNewConversation);
+      document.getElementById('ai-history-btn')?.addEventListener('click', toggleHistoryPanel);
+      document.getElementById('ai-history-close-btn')?.addEventListener('click', () => {
+        historyOpen = false;
+        document.getElementById('ai-history-panel').classList.remove('open');
+        document.getElementById('ai-history-btn').classList.remove('active');
+      });
+      document.getElementById('ai-send-btn')?.addEventListener('click', sendAiMessage);
+      const ctxCheckbox = document.getElementById('ai-attach-context');
+      if (ctxCheckbox) {
+        const savedCtx = safeGetStorage(STORAGE_KEYS.aiAttachCtx);
+        ctxCheckbox.checked = savedCtx === null ? true : savedCtx === '1';
+        ctxCheckbox.addEventListener('change', () => safeSetStorage(STORAGE_KEYS.aiAttachCtx, ctxCheckbox.checked ? '1' : '0'));
+      }
+      const input = document.getElementById('ai-input');
+      if (input) {
+        input.addEventListener('input', autoResizeAiInput);
+        input.addEventListener('keydown', (e) => {
+          const isTouch = window.matchMedia('(pointer: coarse)').matches;
+          if (e.key === 'Enter' && !e.shiftKey && !isTouch) { e.preventDefault(); sendAiMessage(); }
+        });
+      }
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && aiIsOpen) closeAiSheet(); });
+    }
+
     initNotifStatus();
+    renderAiSettingsInit();
+    initAiEvents();
     loadWeather();
     loadNews();
     renderWatchers();
