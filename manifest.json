@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Saját Vezérlő",
+  "short_name": "Vezérlő",
+  "description": "Személyes PWA vezérlőpult időjárással, hírekkel és oldalkövetővel.",
+  "lang": "hu",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

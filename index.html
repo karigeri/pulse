@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Pulse</title>
+  <title>Saját Vezérlő</title>
   <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" id="theme-color-meta" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Vezérlő" />
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" />
   <style>
     /* === KÖNNYEN SZEMÉLYRE SZABHATÓ TÉMÁK === */
     :root {
@@ -35,10 +38,10 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.2s, color 0.2s; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; transition: background 0.2s, color 0.2s; }
 
     /* Asztali oldalsáv + mobil alsó sáv */
-    .layout { display: flex; flex: 1; min-height: 100vh; }
+    .layout { display: flex; flex: 1; min-height: 100vh; min-height: 100dvh; }
     nav.sidebar {
       display: none; width: 240px; background: var(--surface); border-right: 1px solid var(--border);
       padding: 24px 16px; flex-direction: column; gap: 8px;
@@ -69,6 +72,11 @@
 
     .weather-temp { font-size: 3rem; font-weight: 700; line-height: 1.1; }
     .weather-meta { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+    .forecast-row {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .forecast-row:last-child { border-bottom: none; padding-bottom: 0; }
 
     .news-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
     .news-item:last-child { border-bottom: none; padding-bottom: 0; }
@@ -91,9 +99,14 @@
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 12px 0; border-bottom: 1px solid var(--border);
     }
-    .watcher-row:last-child { border-bottom: none; }
-    .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .badge.ok { background: rgba(16,185,129,0.15); color: var(--ok); }
+    .watcher-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .badge { display: inline-block; margin-top: 6px; font-size: 0.75rem; padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .badge.ok { margin-top: 0; background: rgba(16,185,129,0.15); color: var(--ok); }
+
+    code {
+      background: var(--surface-2); padding: 2px 6px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em;
+    }
 
     /* Mobil alsó fülsáv */
     nav.bottom-bar {
@@ -118,32 +131,32 @@
 <body>
   <div class="layout">
     <!-- Asztali oldalsáv -->
-    <nav class="sidebar">
+    <nav class="sidebar" aria-label="Fő navigáció">
       <div class="brand">⚡ Vezérlő</div>
-      <button class="nav-btn active" data-tab="weather">🌤️ Időjárás</button>
-      <button class="nav-btn" data-tab="news">📰 Hírösszefoglaló</button>
-      <button class="nav-btn" data-tab="watcher">👁️ Oldalkövető</button>
-      <button class="nav-btn" data-tab="settings">⚙️ Beállítások</button>
+      <button type="button" class="nav-btn active" data-tab="weather">🌤️ Időjárás</button>
+      <button type="button" class="nav-btn" data-tab="news">📰 Hírösszefoglaló</button>
+      <button type="button" class="nav-btn" data-tab="watcher">👁️ Oldalkövető</button>
+      <button type="button" class="nav-btn" data-tab="settings">⚙️ Beállítások</button>
     </nav>
 
     <main>
       <header>
         <h1 id="page-title">Időjárás</h1>
         <div class="header-actions">
-          <button class="icon-btn" id="theme-toggle" title="Világos / Sötét mód">☀️</button>
+          <button type="button" class="icon-btn" id="theme-toggle" title="Világos / Sötét mód" aria-label="Téma váltása">☀️</button>
         </div>
       </header>
 
       <!-- 1. IDŐJÁRÁS -->
       <section id="tab-weather" class="view active">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
             <div>
               <div class="muted" id="weather-loc">Lukácsháza • Élő adat</div>
               <div class="weather-temp" id="weather-temp">--°C</div>
               <div id="weather-desc" class="muted">Betöltés...</div>
             </div>
-            <button class="btn btn-ghost btn-sm" onclick="loadWeather()">Frissítés</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="loadWeather()">Frissítés</button>
           </div>
           <div class="weather-meta" id="weather-meta"></div>
         </div>
@@ -158,7 +171,7 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <h2>Friss hírek</h2>
-            <button class="btn btn-ghost btn-sm" onclick="loadNews()">Frissítés</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="loadNews()">Frissítés</button>
           </div>
           <div id="news-list" class="muted">Hírek betöltése...</div>
         </div>
@@ -171,7 +184,7 @@
           <input type="text" id="watch-name" placeholder="Megnevezés (pl. Ösztöndíj hírek)" />
           <input type="url" id="watch-url" placeholder="https://pelda.hu/oldal" />
           <input type="text" id="watch-keyword" placeholder="Opcionális kulcsszó (pl. jelentkezés, kedvezmény)" />
-          <button class="btn" onclick="addWatcher()">+ Hozzáadás a követőkhöz</button>
+          <button type="button" class="btn" onclick="addWatcher()">+ Hozzáadás a követőkhöz</button>
           <p class="muted" style="margin-top:10px;">
             A lista helyben mentődik a böngészőben. A valódi 0-24-es háttérellenőrzést és értesítést később egy ingyenes GitHub Actions szkripttel kötjük be erre a listára.
           </p>
@@ -190,15 +203,15 @@
             iPhone-on az értesítések akkor működnek, ha Safariban a <strong>Megosztás → Főképernyőre helyezés</strong> gombbal telepítetted az appot, és onnan nyitod meg.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn" onclick="enableNotifications()">Értesítések engedélyezése</button>
-            <button class="btn btn-ghost" onclick="sendTestNotification()">Teszt értesítés küldése</button>
+            <button type="button" class="btn" onclick="enableNotifications()">Értesítések engedélyezése</button>
+            <button type="button" class="btn btn-ghost" onclick="sendTestNotification()">Teszt értesítés küldése</button>
           </div>
           <p class="muted" id="notif-status" style="margin-top:10px;"></p>
         </div>
         <div class="card">
           <h2>Bővíthetőség</h2>
           <p class="muted">
-            Új modul hozzáadásához csak egy új <code><button data-tab="..."></code> gomb és egy új <code><section id="tab-..."></code> blokk kell a HTML-be. A színek a CSS <code>:root</code> szakaszban szabadon átírhatók.
+            Új modul hozzáadásához csak egy új <code>&lt;button data-tab="..."&gt;</code> gomb és egy új <code>&lt;section id="tab-..."&gt;</code> blokk kell a HTML-be. A színek a CSS <code>:root</code> szakaszban szabadon átírhatók.
           </p>
         </div>
       </section>
@@ -206,29 +219,69 @@
   </div>
 
   <!-- Mobil alsó fülsáv -->
-  <nav class="bottom-bar">
-    <button class="nav-btn active" data-tab="weather"><span>🌤️</span>Időjárás</button>
-    <button class="nav-btn" data-tab="news"><span>📰</span>Hírek</button>
-    <button class="nav-btn" data-tab="watcher"><span>👁️</span>Követő</button>
-    <button class="nav-btn" data-tab="settings"><span>⚙️</span>Beállítás</button>
+  <nav class="bottom-bar" aria-label="Mobil navigáció">
+    <button type="button" class="nav-btn active" data-tab="weather"><span>🌤️</span>Időjárás</button>
+    <button type="button" class="nav-btn" data-tab="news"><span>📰</span>Hírek</button>
+    <button type="button" class="nav-btn" data-tab="watcher"><span>👁️</span>Követő</button>
+    <button type="button" class="nav-btn" data-tab="settings"><span>⚙️</span>Beállítás</button>
   </nav>
 
   <script>
+    // === SEGÉDFÜGGVÉNYEK ===
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetStorage(key, value) {
+      try { localStorage.setItem(key, value); } catch {}
+    }
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function isValidHttpUrl(value) {
+      try {
+        const u = new URL(value);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+    function parseNewsDate(dateStr) {
+      if (!dateStr) return '';
+      const trimmed = String(dateStr).trim();
+      const isoCandidate = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(trimmed)
+        ? trimmed.replace(' ', 'T') + 'Z'
+        : trimmed;
+      const d = new Date(isoCandidate);
+      return Number.isNaN(d.getTime()) ? trimmed : d.toLocaleString('hu-HU');
+    }
+
     // === 1. SERVICE WORKER REGISZTRÁCIÓ ===
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(console.error);
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.error('SW regisztrációs hiba:', err);
+        });
+      });
     }
 
     // === 2. TÉMAVÁLTÓ (VILÁGOS / SÖTÉT) ===
     const html = document.documentElement;
     const themeBtn = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const savedTheme = safeGetStorage('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     applyTheme(savedTheme);
 
     function applyTheme(t) {
-      html.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
-      localStorage.setItem('theme', t);
+      const theme = t === 'light' ? 'light' : 'dark';
+      html.setAttribute('data-theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      const metaTheme = document.getElementById('theme-color-meta');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f4f6f9');
+      safeSetStorage('theme', theme);
     }
     themeBtn.addEventListener('click', () => {
       applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
@@ -239,6 +292,7 @@
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const tab = btn.dataset.tab;
+        if (!titles[tab]) return;
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
         document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + tab));
         document.getElementById('page-title').textContent = titles[tab];
@@ -248,56 +302,94 @@
     // === 4. IDŐJÁRÁS (Open-Meteo, Lukácsháza) ===
     const wmoMap = {
       0: 'Derült', 1: 'Többnyire derült', 2: 'Részben felhős', 3: 'Borult',
-      45: 'Ködös', 48: 'Zúzmarás köd', 51: 'Gyenge szitálás', 61: 'Gyenge eső',
-      63: 'Eső', 65: 'Erős eső', 71: 'Hóesés', 80: 'Zápor', 95: 'Zivatar'
+      45: 'Ködös', 48: 'Zúzmarás köd',
+      51: 'Gyenge szitálás', 53: 'Szitálás', 55: 'Sűrű szitálás',
+      56: 'Gyenge ónos szitálás', 57: 'Ónos szitálás',
+      61: 'Gyenge eső', 63: 'Eső', 65: 'Erős eső',
+      66: 'Gyenge ónos eső', 67: 'Ónos eső',
+      71: 'Gyenge hóesés', 73: 'Hóesés', 75: 'Erős hóesés', 77: 'Hódara',
+      80: 'Gyenge zápor', 81: 'Zápor', 82: 'Heves zápor',
+      85: 'Gyenge hózápor', 86: 'Erős hózápor',
+      95: 'Zivatar', 96: 'Zivatar jégesővel', 99: 'Heves zivatar jégesővel'
     };
+
     async function loadWeather() {
+      const descEl = document.getElementById('weather-desc');
+      const forecastEl = document.getElementById('weather-forecast');
+      descEl.textContent = 'Frissítés...';
       try {
-        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.37&longitude=16.57¤t=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBudapest&forecast_days=4');
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=47.37&longitude=16.57&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBudapest&forecast_days=4';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+        if (!data.current || !data.daily) throw new Error('Hiányzó időjárás-adat');
+
         const c = data.current;
         document.getElementById('weather-temp').textContent = Math.round(c.temperature_2m) + '°C';
-        document.getElementById('weather-desc').textContent = wmoMap[c.weather_code] || 'Változékony';
+        descEl.textContent = wmoMap[c.weather_code] || 'Változékony';
         document.getElementById('weather-meta').innerHTML = `
-          <span>💧 Páratartalom: <strong>${c.relative_humidity_2m}%</strong></span>
+          <span>💧 Páratartalom: <strong>${escapeHtml(c.relative_humidity_2m)}%</strong></span>
           <span>💨 Szél: <strong>${Math.round(c.wind_speed_10m)} km/h</strong></span>
         `;
+
         let fcHtml = '';
         for (let i = 1; i < data.daily.time.length; i++) {
-          fcHtml += `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
-            <span>${data.daily.time[i]}</span>
-            <span>${wmoMap[data.daily.weather_code[i]] || ''}</span>
+          const dayLabel = new Date(data.daily.time[i] + 'T12:00:00')
+            .toLocaleDateString('hu-HU', { weekday: 'short', month: 'short', day: 'numeric' });
+          const label = wmoMap[data.daily.weather_code[i]] || 'Változékony';
+          fcHtml += `<div class="forecast-row">
+            <span>${escapeHtml(dayLabel)}</span>
+            <span>${escapeHtml(label)}</span>
             <strong>${Math.round(data.daily.temperature_2m_min[i])}° / ${Math.round(data.daily.temperature_2m_max[i])}°C</strong>
           </div>`;
         }
-        document.getElementById('weather-forecast').innerHTML = fcHtml;
+        forecastEl.innerHTML = fcHtml;
       } catch (e) {
-        document.getElementById('weather-desc').textContent = 'Nem sikerült betölteni az időjárást.';
+        console.error('Időjárás hiba:', e);
+        descEl.textContent = 'Nem sikerült betölteni az időjárást.';
+        forecastEl.textContent = 'Próbáld meg később újra a Frissítés gombbal.';
       }
     }
 
     // === 5. HÍRÖSSZEFOGLALÓ (RSS -> JSON ingyenes proxyval) ===
     async function loadNews() {
       const box = document.getElementById('news-list');
-      box.innerHTML = 'Betöltés...';
+      box.textContent = 'Betöltés...';
       try {
         const rssUrl = encodeURIComponent('https://telex.hu/rss');
         const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
-        if (!data.items || !data.items.length) throw new Error();
-        box.innerHTML = data.items.slice(0, 8).map(item => `
-          <div class="news-item">
-            <a href="${item.link}" target="_blank" rel="noopener">${item.title}</a>
-            <div class="news-meta">${new Date(item.pubDate).toLocaleString('hu-HU')}</div>
-          </div>
-        `).join('');
+        if (data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) {
+          throw new Error('Üres vagy hibás RSS válasz');
+        }
+        box.innerHTML = data.items.slice(0, 8).map(item => {
+          const safeLink = isValidHttpUrl(item.link) ? escapeHtml(item.link) : '#';
+          const targetAttr = safeLink !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return `
+            <div class="news-item">
+              <a href="${safeLink}"${targetAttr}>${escapeHtml(item.title)}</a>
+              <div class="news-meta">${escapeHtml(parseNewsDate(item.pubDate))}</div>
+            </div>
+          `;
+        }).join('');
       } catch (e) {
-        box.innerHTML = 'Hírek betöltése sikertelen (ellenőrizd a netkapcsolatot).';
+        console.error('Hírek hiba:', e);
+        box.textContent = 'Hírek betöltése sikertelen (ellenőrizd a netkapcsolatot).';
       }
     }
 
     // === 6. OLDALKÖVETŐ (LocalStorage) ===
-    let watchers = JSON.parse(localStorage.getItem('watchers') || '[]');
+    function loadWatchers() {
+      try {
+        const parsed = JSON.parse(safeGetStorage('watchers') || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+    let watchers = loadWatchers();
+
     function renderWatchers() {
       const el = document.getElementById('watcher-list');
       if (!watchers.length) {
@@ -307,54 +399,113 @@
       el.innerHTML = watchers.map((w, i) => `
         <div class="watcher-row">
           <div>
-            <strong>${w.name}</strong>
-            <div class="muted" style="word-break:break-all;">${w.url}</div>
-            ${w.keyword ? `<span class="badge">Kulcsszó: ${w.keyword}</span>` : ''}
+            <strong>${escapeHtml(w.name)}</strong>
+            <div class="muted" style="word-break:break-all;">${escapeHtml(w.url)}</div>
+            ${w.keyword ? `<span class="badge">Kulcsszó: ${escapeHtml(w.keyword)}</span>` : ''}
           </div>
-          <div style="display:flex; gap:6px; align-items:center;">
+          <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
             <span class="badge ok">Aktív</span>
-            <button class="btn btn-ghost btn-sm" onclick="removeWatcher(${i})">Törlés</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="removeWatcher(${i})">Törlés</button>
           </div>
         </div>
       `).join('');
     }
+
     function addWatcher() {
       const name = document.getElementById('watch-name').value.trim();
       const url = document.getElementById('watch-url').value.trim();
       const keyword = document.getElementById('watch-keyword').value.trim();
       if (!name || !url) return alert('Add meg a nevet és az URL-t is!');
+      if (!isValidHttpUrl(url)) return alert('Érvényes http:// vagy https:// kezdetű URL-t adj meg!');
+
       watchers.push({ name, url, keyword, added: Date.now() });
-      localStorage.setItem('watchers', JSON.stringify(watchers));
+      safeSetStorage('watchers', JSON.stringify(watchers));
       document.getElementById('watch-name').value = '';
       document.getElementById('watch-url').value = '';
       document.getElementById('watch-keyword').value = '';
       renderWatchers();
     }
+
     function removeWatcher(i) {
       watchers.splice(i, 1);
-      localStorage.setItem('watchers', JSON.stringify(watchers));
+      safeSetStorage('watchers', JSON.stringify(watchers));
       renderWatchers();
     }
 
     // === 7. ÉRTESÍTÉSEK ===
-    async function enableNotifications() {
+    function updateNotifStatus(text) {
       const st = document.getElementById('notif-status');
+      if (st) st.textContent = text;
+    }
+
+    function initNotifStatus() {
       if (!('Notification' in window)) {
-        st.textContent = 'Ez a böngésző/nézet nem támogatja az értesítéseket. iPhone-on add hozzá a Főképernyőhöz!';
+        updateNotifStatus('Ez a böngésző/nézet nem támogatja az értesítéseket. iPhone-on add hozzá a Főképernyőhöz!');
+      } else if (Notification.permission === 'granted') {
+        updateNotifStatus('✅ Értesítések engedélyezve.');
+      } else if (Notification.permission === 'denied') {
+        updateNotifStatus('❌ Az értesítések le vannak tiltva a böngésző/iOS beállításokban.');
+      }
+    }
+
+    async function enableNotifications() {
+      if (!('Notification' in window)) {
+        updateNotifStatus('Ez a böngésző/nézet nem támogatja az értesítéseket. iPhone-on add hozzá a Főképernyőhöz!');
+        return false;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          updateNotifStatus('✅ Értesítések engedélyezve!');
+          return true;
+        }
+        if (perm === 'denied') {
+          updateNotifStatus('❌ Az értesítések le vannak tiltva. A böngésző vagy iPhone beállításokban tudod újra engedélyezni.');
+          return false;
+        }
+        updateNotifStatus('⚠️ Nem adtál választ az értesítési engedélyhez.');
+        return false;
+      } catch (e) {
+        console.error('Értesítés engedélyezési hiba:', e);
+        updateNotifStatus('❌ Hiba az értesítések engedélyezésekor.');
+        return false;
+      }
+    }
+
+    async function sendTestNotification() {
+      if (!('Notification' in window)) {
+        updateNotifStatus('Ez a böngésző/nézet nem támogatja az értesítéseket. iPhone-on add hozzá a Főképernyőhöz!');
         return;
       }
-      const perm = await Notification.requestPermission();
-      st.textContent = perm === 'granted' ? '✅ Értesítések engedélyezve!' : '❌ Nincs engedélyezve.';
-    }
-    async function sendTestNotification() {
-      if (Notification.permission !== 'granted') return enableNotifications();
-      const reg = await navigator.serviceWorker.ready;
-      reg.showNotification('Teszt értesítés', {
-        body: 'Szuper! Az appod képes értesítést küldeni az iPhone-odra.'
-      });
+      if (Notification.permission !== 'granted') {
+        const ok = await enableNotifications();
+        if (!ok) return;
+      }
+      if (!('serviceWorker' in navigator)) {
+        updateNotifStatus('❌ Service Worker nem támogatott ebben a nézetben.');
+        return;
+      }
+      try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (!reg) {
+          updateNotifStatus('❌ A Service Worker (sw.js) nincs regisztrálva. Ellenőrizd a fájlnevet és hogy HTTPS alatt fut-e az app!');
+          return;
+        }
+        const readyReg = await navigator.serviceWorker.ready;
+        await readyReg.showNotification('Teszt értesítés', {
+          body: 'Szuper! Az appod képes értesítést küldeni az iPhone-odra.',
+          icon: 'https://cdn-icons-png.flaticon.com/512/4712/4712109.png',
+          data: { url: './index.html' }
+        });
+        updateNotifStatus('✅ Teszt értesítés elküldve!');
+      } catch (e) {
+        console.error('Teszt értesítés hiba:', e);
+        updateNotifStatus('❌ Nem sikerült elküldeni a teszt értesítést.');
+      }
     }
 
     // Indítás
+    initNotifStatus();
     loadWeather();
     loadNews();
     renderWatchers();
